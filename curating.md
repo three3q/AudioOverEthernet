@@ -119,6 +119,126 @@ A cross-platform Python tool that joins, detects received UDP traffic and bitrat
 - **Compatibility:** Relevant to AES67, ST 2110-20/-22/-30/-31, IPMX, PTP, RTP, PCAP, and Dante/Audinate captures.
 - **Status:** Actively maintained; automated builds and releases are produced for macOS and Windows.
 
+# AoIP-Scope
+
+- **Project:** [Mono-Gen/AoIP-Scope](https://github.com/Mono-Gen/AoIP-Scope)
+- **Dedicated page:** [AoIP-Scope.md](AoIP-Scope.md)
+- **Description:** A command-line network analyzer for offline and live capture analysis of AES67, Dante, ST 2110-30/-31, and Milan-AVB streams. It checks PTP and gPTP clock health, packet loss, duplicates, DSCP, packet rates, bandwidth, and audio anomalies, and can extract streams to WAV.
+- **License:** MIT
+- **Runtime:** Python from source with a precompiled Windows executable available in releases. Offline analysis does not require a capture driver; live capture on Windows requires Npcap and administrator privileges.
+- **Compatibility:** Supports PCAP/PCAPNG analysis for RTP audio and Milan IEEE 1722 AAF streams, PTP over UDP, Milan gPTP/IEEE 802.1AS, AES67, Dante, ST 2110-30/-31, SAP/SDP discovery, and Dante device discovery through mDNS.
+- **Status:** Actively maintained
+- **Technology:** Python, Scapy, Rich, Npcap/libpcap capture, RTP/AVTP, PTP/gPTP, JSON reporting, and WAV extraction.
+- **Notable limitations:** Live capture is platform and privilege dependent, and Windows live capture requires Npcap and elevated rights.
+
+# Open1722
+
+- **Project:** [COVESA/Open1722: Open-source IEEE 1722 implementation](https://github.com/COVESA/Open1722)
+- **Dedicated page:** [Open1722.md](Open1722.md)
+- **Description:** A C implementation of IEEE 1722 AVTP/ACF for streaming audio and video, transporting CAN and LIN bus messages, and enabling remote access to peripheral bus systems.
+- **License:** BSD 3-Clause
+- **Runtime:** CMake 3.20 or newer, CMocka for unit tests, and a Linux build environment. Zephyr examples and an AArch64 cross-compilation toolchain are also provided.
+- **Compatibility:** IEEE 1722-2025 AVTP formats, AAF, CRF, CVF, RVF, and AVTP Control Formats for CAN, CAN XL, FlexRay, LIN, MOST, GPC, sensors, byte buses, I2C, and custom COVESA VSS transport.
+- **Status:** Actively maintained; the repository is a fork of AVNU/libavtp.
+- **Technology:** C, CMake, AVTP, IEEE 1722 ACF, CAN, CAN XL, LIN, FlexRay, automotive Ethernet, Zephyr, Linux, and raw or UDP packet construction.
+- **Notable limitations:** The core implementation and most examples are currently tested and targeted primarily for Linux. Zephyr support is provided mainly through selected CAN examples.
+
+# Multicast-Bridge
+
+- **Project:** [Mono-Gen/Multicast-Bridge](https://github.com/Mono-Gen/Multicast-Bridge)
+- **Dedicated page:** [Multicast-Bridge.md](Multicast-Bridge.md)
+- **Description:** A Go UDP multicast tunneling and forwarding tool that sends multicast streams across networks over encrypted, reliable unicast connections and recreates them as multicast at the destination.
+- **License:** No license is currently declared in the repository metadata or as a visible license file.
+- **Runtime:** Go source builds or precompiled binaries for Windows, Linux, and macOS. Configuration is provided through YAML or command-line arguments.
+- **Compatibility:** Suitable for UDP multicast audio/video workflows, including AES67 and other RTP-based networks. It supports AES-GCM encryption, challenge-response authentication, Reed-Solomon FEC, and IGMP multicast joins.
+- **Status:** Actively maintained.
+- **Technology:** Go, UDP, AES-GCM, PBKDF2, Reed-Solomon FEC, YAML, IGMP, Windows, Linux, and macOS.
+- **Notable limitations:** Sender and receiver clocks must be synchronized with reliable NTP for key derivation and challenge-response authentication. Configuration files may contain plaintext passphrases and must not be committed publicly.
+
+# IGMP-FLOW
+
+- **Project:** [Mono-Gen/IGMP-FLOW](https://github.com/Mono-Gen/IGMP-FLOW)
+- **Dedicated page:** [IGMP-FLOW.md](IGMP-FLOW.md)
+- **Description:** A real-time IGMP and multicast visualizer and PCAP recorder for Dante, AES67, and ST 2110 networks. It maps queriers, hosts, multicast groups, IGMP joins and leaves, PTP clock health, and multicast stream senders in a local browser.
+- **License:** MIT
+- **Runtime:** Windows 11 with Npcap and administrator rights, or Python 3.12 from source. 
+- **Compatibility:** Passive monitoring of IGMPv1/v2/v3, IPv4 multicast, PTPv1/v2, Dante, AES67, ST 2110, SAP, mDNS, SSDP, sACN, and related multicast traffic on a mirror/SPAN port or normal NIC.
+- **Status:** Actively maintained.
+- **Technology:** Python, Scapy, vis-network, IGMP, PTP, VLAN tags
+- **Notable limitations:** It is passive and does not join multicast groups or send IGMP queries. It captures only IPv4 multicast, IGMP, and ARP
+
+# OSC-MCP
+
+- **Project:** [Mono-Gen/OSC-MCP](https://github.com/Mono-Gen/OSC-MCP)
+- **Dedicated page:** [OSC-MCP.md](OSC-MCP.md)
+- **Description:** A Go-based Model Context Protocol server for sending typed OSC 1.0 messages, starting UDP listeners, and querying recently received OSC messages.
+- **License:** No license is currently declared in the repository metadata or as a visible license file.
+- **Runtime:** Compile from source with Go; configure a compatible MCP client to launch the server over stdin/stdout.
+- **Compatibility:** OSC applications and devices over UDP, including VRChat, TouchOSC, Max/MSP, audio and lighting controllers. Sending is restricted to the local PC and LAN/private addresses by default.
+- **Status:** Actively maintained.
+- **Technology:** MCP stdio JSON-RPC
+- **Notable limitations:** External and multicast destinations require the `OSC_ALLOW_EXTERNAL=true` environment setting.
+
+# Netgear-Remote
+
+- **Project:** [Mono-Gen/avline-sight](https://github.com/Mono-Gen/avline-sight)
+- **Dedicated page:** [Netgear-Remote.md](Netgear-Remote.md)
+- **Description:** A Windows AV-over-IP monitor for NETGEAR AV Line M4250 switches. It provides SNMP polling and trap monitoring, port and topology views, device discovery, switch health, IGMP/multicast checks, VLAN and configuration-change alerts, show-phase tracking, and CSV/JSON exports.
+- **License:** MIT
+- **Runtime:** Portable Windows executable with a built-in browser UI; source builds require Go 1.26.11 or later and Node.js 20 or later.
+- **Compatibility:** Designed for NETGEAR AV Line M4250 switches and Dante, AES67, NDI, SDVoE, ST 2110, Q-SYS, sACN, and AVB networks.
+- **Status:** Actively maintained.
+- **Technology:** Go, gosnmp, SQLite, WebSockets, SNMPv2c, LLDP, DHCP snooping, ARP/FDB, a browser UI, and Windows system-tray integration.
+- **Notable limitations:** The project is unofficial, real M4250 hardware verification is pending, and SNMPv3, external notifications, sFlow, and SNMP SET actions are not yet implemented.
+
+# LatencyMeasurement
+
+- **Project:** [Mono-Gen/g2g-sync-tester](https://github.com/Mono-Gen/g2g-sync-tester)
+- **Dedicated page:** [LatencyMeasurement.md](LatencyMeasurement.md)
+- **Description:** A Windows glass-to-glass latency test-pattern generator for digital signage and distributed video systems. It shows a millisecond clock, refresh-aware frame counter, periodic full-screen flash, and audio marker for visual and audible comparison across decoder/display paths.
+- **License:** No license is currently declared in the repository metadata or as a visible license file.
+- **Runtime:** Portable Windows executable; source builds require Go 1.25 or later and the included PowerShell build script.
+- **Compatibility:** Windows distributed-video and digital-signage workflows with optional audio output through the Windows default device.
+- **Status:** Early version 0.1.0.
+- **Technology:** Go, Ebiten, wall-clock timing, refresh-rate-derived frame counting, fullscreen patterns, and audio markers.
+- **Notable limitations:** It does not perform automatic camera-based measurement or logging. It is Windows-only and cannot remove or independently measure desktop-compositor, GPU, audio-pipeline, or variable-refresh-delay effects.
+
+# BroadcastPulse
+
+- **Project:** [Mono-Gen/BroadcastPulse](https://github.com/Mono-Gen/BroadcastPulse)
+- **Dedicated page:** [BroadcastPulse.md](BroadcastPulse.md)
+- **Description:** A Windows network probe and packet inspector that sends UDP/TCP/ICMP/DHCP traffic from selected interfaces and displays structured incoming data. It supports broadcast and unicast UDP, persistent TCP, DHCP presets, ICMP Echo, synchronized HEX/ASCII payload editing, and saved presets.
+- **License:** MIT License is declared in the repository README.
+- **Runtime:** Python 3.12 or later for source execution; dependencies include CustomTkinter, psutil, and netaddr. A standalone executable can be built with PyInstaller.
+- **Compatibility:** Windows network debugging and stress testing with UDP broadcast/unicast, TCP, ICMP, DHCP, and live packet counters.
+- **Status:** Actively maintained; release v1.1.0 is included.
+- **Technology:** Python, CustomTkinter, psutil, netaddr, UDP/TCP sockets, ICMP, DHCP, and PyInstaller.
+- **Notable limitations:** Raw ICMP or other low-level operations may require Administrator privileges, and active probes should be used only on authorized networks.
+
+# mtool
+
+- **Project:** [Mono-Gen/mtool](https://github.com/Mono-Gen/mtool)
+- **Dedicated page:** [mtool.md](mtool.md)
+- **Description:** A Windows multicast diagnostic and testing tool that sends, receives, observes, and logs IPv4 multicast traffic. It provides throughput, loss, relative-latency, jitter, DSCP, IGMP, capture-drop, and passive observation views through a browser dashboard.
+- **License:** Copyright 2026 Mono-Gen. All rights reserved.
+- **Runtime:** Windows C# source build with the .NET Framework 4.0 compiler; Npcap in WinPcap-compatible mode and Administrator privileges are required.
+- **Compatibility:** IGMPv2 ASM, IGMPv3 SSM, IPv4 multicast, UDP payload testing, DSCP, CSV logging, and passive NIC observation.
+- **Status:** Actively maintained.
+- **Technology:** C#, Npcap/WinPcap, UDP multicast, IGMP, DSCP, browser dashboard, and CSV reporting.
+- **Notable limitations:** Relative latency is not absolute one-way delay, observe mode excludes VLAN-tagged and IPv6 traffic, and multicast/source spoofing should remain in controlled test environments.
+
+# PTPMonitor
+
+- **Project:** [Mono-Gen/PTPMonitor](https://github.com/Mono-Gen/PTPMonitor)
+- **Dedicated page:** [PTPMonitor.md](PTPMonitor.md)
+- **Description:** A PTPv1/v2 monitoring and diagnostic tool with a real-time browser dashboard, BMC/grandmaster analysis, topology and alert monitoring, and offline PCAP/PCAPNG analysis.
+- **License:** No license is currently declared in the repository metadata or as a visible license file.
+- **Runtime:** Windows executable with configuration through `config.ini`. It can monitor live multicast traffic or replay a PCAP/PCAPNG capture.
+- **Compatibility:** Relevant to AES67, Dante PTPv1, SMPTE ST 2059-2, and PTPv2 networks using E2E or P2P delay mechanisms.
+- **Status:** Actively maintained.
+- **Technology:** C#/.NET executable, UDP multicast capture, PTPv1/PTPv2 parsing, a local browser dashboard, Prometheus metrics, JSON/CSV export, and PCAP/PCAPNG replay.
+- **Notable limitations:** Live monitoring is focused on Windows; real-network validation is not complete for every documented PTPv1 or PTPv2 condition.
+
 # NMOS Federation
 
 - **Project:** [Gemini2350/nmos-federation](https://github.com/Gemini2350/nmos-federation)
